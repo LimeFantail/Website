@@ -1,0 +1,1203 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <base href="/marx/" />
+    <meta
+      name="description"
+      content="Marx is a classless CSS reset that makes plain HTML look good with no classes, no build step, and no JavaScript. Drop in one stylesheet and ship."
+    />
+    <title>Marx: The classless CSS reset</title>
+    <meta name="author" content="Matthew Blode" />
+    <meta name="creator" content="Matthew Blode" />
+    <link rel="canonical" href="https://blode.co/marx" />
+    <link rel="icon" href="img/favicons/favicon.ico" sizes="32x32" />
+    <link rel="apple-touch-icon" href="img/favicons/apple-touch-icon.png" />
+    <link rel="manifest" href="img/favicons/site.webmanifest" />
+    <meta property="og:title" content="Marx: The classless CSS reset" />
+    <meta
+      property="og:description"
+      content="Marx is a classless CSS reset that makes plain HTML look good with no classes, no build step, and no JavaScript. Drop in one stylesheet and ship."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://blode.co/marx" />
+    <!--
+      The person, not the product: /marx is a path on blode.co, and og:title
+      already says Marx. Safe to change here because this zone is a single
+      page whose og:title names the product; a zone with inner routes needs
+      its og:title template checked first, or the card names nothing.
+    -->
+    <meta property="og:site_name" content="Matthew Blode" />
+    <meta
+      property="og:image"
+      content="https://blode.co/marx/img/opengraph-image.png"
+    />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Marx: the classless CSS reset" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:creator" content="@mattblode" />
+    <link
+      rel="apple-touch-icon"
+      sizes="180x180"
+      href="img/favicons/apple-touch-icon.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="32x32"
+      href="img/favicons/favicon-32x32.png"
+    />
+    <link
+      rel="icon"
+      type="image/png"
+      sizes="16x16"
+      href="img/favicons/favicon-16x16.png"
+    />
+    <link rel="manifest" href="img/favicons/site.webmanifest" />
+    <link
+      rel="mask-icon"
+      href="img/favicons/safari-pinned-tab.svg"
+      color="#007bff"
+    />
+    <meta name="msapplication-TileColor" content="#2b5797" />
+    <meta name="theme-color" content="#007bff" />
+    <link rel="preconnect" href="https://r.blode.co" />
+    <link rel="stylesheet" href="css/marx.min.css" />
+    <style>
+      /* Breadcrumb back to the hub. Marx already strips markers and padding from
+         lists inside a <nav>, so this only sets the reading-column alignment and
+         keeps the strip small and muted — chrome, not page content. */
+      /*
+        Lives inside <main> so it inherits the reading column and its inline
+        padding — no padding of its own, or the trail sits indented from every
+        other line on the page and reads as a misalignment rather than a
+        header.
+      */
+      .breadcrumb {
+        font-size: var(--marx-text-sm);
+        padding-block-start: var(--marx-space-md);
+      }
+      .breadcrumb ol {
+        display: flex;
+        flex-wrap: wrap;
+        gap: var(--marx-space-2xs);
+        margin-block-start: 0;
+      }
+      .breadcrumb li {
+        color: var(--marx-muted);
+        margin-block-start: 0;
+        padding-inline-start: 0;
+      }
+      .breadcrumb a {
+        color: var(--marx-muted);
+        text-decoration: none;
+      }
+      .breadcrumb a:hover {
+        color: var(--marx-text);
+        text-decoration: underline;
+      }
+      /* The trail needs a terminus: the current page reads as where you are,
+         the links as where you can go. */
+      .breadcrumb [aria-current="page"] {
+        color: var(--marx-text);
+      }
+      .breadcrumb [aria-hidden="true"] {
+        opacity: 0.5;
+      }
+      .hero {
+        text-align: center;
+        padding-block: var(--marx-space-xl);
+        border-bottom: 1px solid var(--marx-border);
+        margin-bottom: var(--marx-space-xl);
+      }
+      .hero h1 {
+        font-size: clamp(2.5rem, 8vw, 4.5rem);
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+      }
+      .hero .tagline {
+        font-size: var(--marx-text-h3);
+        font-weight: 500;
+      }
+      .hero .actions {
+        display: flex;
+        gap: var(--marx-space-sm);
+        justify-content: center;
+        margin-block-start: var(--marx-space-md);
+      }
+      /*
+        The count is proof, not a second action, so it sits inside the button
+        subordinate to the label: muted, tabular so it cannot reflow the
+        button's width, and separated by a hairline rather than a gap so the
+        two read as one control.
+      */
+      .hero .star-count {
+        align-items: center;
+        border-inline-start: 1px solid var(--marx-border);
+        color: var(--marx-muted);
+        display: inline-flex;
+        font-variant-numeric: tabular-nums;
+        gap: 0.25rem;
+        margin-inline-start: 0.625rem;
+        padding-inline-start: 0.625rem;
+      }
+      .hero .button.secondary:hover .star-count {
+        color: inherit;
+      }
+      .hero .github-star iframe {
+        border: 0;
+        overflow: hidden;
+      }
+      .hero .button {
+        background-color: var(--marx-primary);
+        border: 1px solid transparent;
+        border-radius: var(--marx-radius);
+        color: var(--marx-on-primary);
+        /* inline-flex, not inline-block: the GitHub button carries a star
+           icon and count that have to sit on the label's optical centre. */
+        align-items: center;
+        display: inline-flex;
+        justify-content: center;
+        font-weight: 500;
+        line-height: 1.5;
+        padding: 0.5rem 1rem;
+        text-align: center;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+      .hero .button:hover {
+        background-color: var(--marx-primary-strong);
+        border-color: var(--marx-primary-strong);
+      }
+      .hero .button.secondary {
+        background-color: transparent;
+        color: var(--marx-link);
+        border-color: var(--marx-border);
+      }
+      .hero .button.secondary:hover {
+        background-color: var(--marx-surface);
+        border-color: var(--marx-border);
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .hero .button {
+          transition:
+            background-color 0.15s ease,
+            border-color 0.15s ease;
+        }
+      }
+      /*
+        Classed, not a bare `footer`: the HTML5 test page below is full of
+        empty <footer> elements demoing Marx's own footer rule, and they must
+        keep it. That rule draws a top border; here the 4rem above is
+        separation enough, so this one is borderless to match blode.co.
+      */
+      .site-footer {
+        align-items: center;
+        border-block-start: 0;
+        color: var(--marx-muted);
+        display: flex;
+        flex-direction: column;
+        font-size: var(--marx-text-sm);
+        gap: var(--marx-space-xs);
+        padding-block: 4rem var(--marx-space-xl);
+      }
+      .site-footer a {
+        color: var(--marx-muted);
+        text-decoration: none;
+      }
+      .site-footer a:hover {
+        color: var(--marx-text);
+      }
+      .site-footer .author,
+      .site-footer .links {
+        align-items: center;
+        display: flex;
+      }
+      .site-footer .author {
+        gap: var(--marx-space-2xs);
+      }
+      /* The avatar's hit area is the pill, so the padding sits on the link and
+         the gap keeps the 20px face off the name. */
+      .site-footer .author a {
+        align-items: center;
+        border-radius: 9999px;
+        display: inline-flex;
+        gap: var(--marx-space-xs);
+        padding-block: 0.375rem;
+        padding-inline: 0.375rem 0.625rem;
+      }
+      /* Marx gives flow images a `margin-block-start`; inside the flex row that
+         drops the avatar half a flow off the name's centre line. */
+      .site-footer .author img {
+        border-radius: 50%;
+        margin-block-start: 0;
+      }
+      .site-footer .links {
+        gap: var(--marx-space-sm);
+      }
+      .site-footer .links [aria-hidden="true"] {
+        opacity: 0.5;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        .site-footer a {
+          transition: color 0.15s ease;
+        }
+      }
+    </style>
+    <script>
+      !(function (t, e) {
+        var o, n, p, r;
+        e.__SV ||
+          ((window.posthog = e),
+          (e._i = []),
+          (e.init = function (i, s, a) {
+            function g(t, e) {
+              var o = e.split(".");
+              (2 == o.length && ((t = t[o[0]]), (e = o[1])),
+                (t[e] = function () {
+                  t.push([e].concat(Array.prototype.slice.call(arguments, 0)));
+                }));
+            }
+            (((p = t.createElement("script")).type = "text/javascript"),
+              (p.crossOrigin = "anonymous"),
+              (p.async = !0),
+              (p.src = s.api_host + "/static/array.js"),
+              (r = t.getElementsByTagName("script")[0]).parentNode.insertBefore(
+                p,
+                r
+              ));
+            var u = e;
+            for (
+              void 0 !== a ? (u = e[a] = []) : (a = "posthog"),
+                u.people = u.people || [],
+                u.toString = function (t) {
+                  var e = "posthog";
+                  return (
+                    "posthog" !== a && (e += "." + a),
+                    t || (e += " (stub)"),
+                    e
+                  );
+                },
+                u.people.toString = function () {
+                  return u.toString(1) + ".people (stub)";
+                },
+                o =
+                  "init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug".split(
+                    " "
+                  ),
+                n = 0;
+              n < o.length;
+              n++
+            )
+              g(u, o[n]);
+            e._i.push([i, s, a]);
+          }),
+          (e.__SV = 1));
+      })(document, window.posthog || []);
+      posthog.init("phc_yYatHXysbRxjTyfmyCKSUyMSQpgepJPuxegz2HtpfX35", {
+        api_host: "https://r.blode.co",
+        defaults: "2026-05-30",
+        ui_host: "https://us.posthog.com",
+        before_send: (event) => {
+          if (event) event.properties.project = "marx";
+          return event;
+        },
+      });
+    </script>
+    <!--
+      One block, one @graph — search engines can't join separate blocks into a
+      single entity. The Person/WebSite/Organization live on blode.co and are
+      referenced by @id only; redefining them here would fork the identity.
+      itemListElement must match the visible breadcrumb exactly.
+    -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "WebPage",
+            "@id": "https://blode.co/marx#webpage",
+            "url": "https://blode.co/marx",
+            "name": "Marx: The classless CSS reset",
+            "description": "Marx is a classless CSS reset that makes plain HTML look good with no classes, no build step, and no JavaScript. Drop in one stylesheet and ship.",
+            "isPartOf": { "@id": "https://blode.co/#website" },
+            "author": { "@id": "https://blode.co/#person" },
+            "publisher": { "@id": "https://blode.co/#organization" },
+            "breadcrumb": { "@id": "https://blode.co/marx#breadcrumb" }
+          },
+          {
+            "@type": "BreadcrumbList",
+            "@id": "https://blode.co/marx#breadcrumb",
+            "itemListElement": [
+              {
+                "@type": "ListItem",
+                "position": 1,
+                "name": "Matthew Blode",
+                "item": "https://blode.co/"
+              },
+              {
+                "@type": "ListItem",
+                "position": 2,
+                "name": "Projects",
+                "item": "https://blode.co/projects"
+              },
+              {
+                "@type": "ListItem",
+                "position": 3,
+                "name": "Marx",
+                "item": "https://blode.co/marx"
+              }
+            ]
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <!--
+      /marx is the same origin as blode.co behind a rewrite, so these are
+      internal links: absolute hrefs (a bare "/" would resolve against the
+      wrong origin under <base href="/marx/">), same tab, and no
+      rel="noopener noreferrer", which only means something cross-origin.
+      The trail must match the BreadcrumbList JSON-LD in <head> exactly.
+    -->
+    <main>
+      <nav aria-label="Breadcrumb" class="breadcrumb">
+        <ol>
+          <li>
+            <a href="https://blode.co" rel="author">Matthew Blode</a>
+            <span aria-hidden="true">&rsaquo;</span>
+          </li>
+          <li>
+            <a href="https://blode.co/projects">Projects</a>
+            <span aria-hidden="true">&rsaquo;</span>
+          </li>
+          <li aria-current="page">Marx</li>
+        </ol>
+      </nav>
+
+      <!--
+        No wordmark nav row above this: it linked "Marx" and "Home" to this
+        same page, sat directly on top of an <h1> that already says Marx, and
+        repeated the hero's GitHub button. The breadcrumb is the trail out;
+        the footer carries GitHub and npm.
+      -->
+      <!-- Hero -->
+      <header class="hero">
+        <h1>Marx</h1>
+        <p class="tagline">The classless CSS reset (perfect for Communists).</p>
+        <p>No JavaScript. No Classes. Just raw CSS.</p>
+        <div class="actions">
+          <a
+            href="https://cdn.jsdelivr.net/npm/marx-css@5/css/marx.min.css"
+            class="button"
+            target="_blank"
+            rel="noopener"
+            >Download</a
+          >
+          <!--
+            The star count lives in the button rather than a ghbtns.com iframe
+            below it. That widget has no dark theme, so it rendered as a white
+            slab on this page, and it is a third-party JavaScript frame on a
+            page whose pitch is "No JavaScript. No Classes. Just raw CSS."
+
+            Rounded rather than exact: a hardcoded 1,708 in static HTML is
+            wrong within a week, and "1.7k" matches how blode.co/projects
+            already reports it.
+          -->
+          <a
+            href="https://github.com/mblode/marx"
+            class="button secondary"
+            target="_blank"
+            rel="noopener"
+          >
+            GitHub
+            <span class="star-count">
+              <svg
+                aria-hidden="true"
+                fill="currentColor"
+                height="12"
+                viewBox="0 0 16 16"
+                width="12"
+              >
+                <path
+                  d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97.719 4.192a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l.72-4.194L.818 6.374a.75.75 0 0 1 .416-1.28l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"
+                />
+              </svg>
+              1.7k
+            </span>
+          </a>
+        </div>
+      </header>
+
+      <!-- About -->
+      <h2>Is Marx for you?</h2>
+      <p>
+        Marx is a CSS stylesheet to be used in any projects (namely small ones).
+        If you don&rsquo;t need the weight of heavy frameworks or you would just
+        like to make an edible website quickly, Marx is perfect for you. Use it
+        straight from the minified box, or retheme it with a handful of
+        <code>--marx-*</code> custom properties.
+      </p>
+
+      <h2>Key Features</h2>
+      <ul>
+        <li>Zero classes, so it already works with your HTML.</li>
+        <li>Automatic light and dark mode, no toggle and no JavaScript.</li>
+        <li>Zero specificity, so your own CSS always overrides Marx.</li>
+        <li>A modern cross-browser reset for consistent rendering.</li>
+        <li>Clean, beautiful typography.</li>
+        <li>Forms, tables, buttons and navigation.</li>
+        <li>Drop-dead gorgeous. It just works.</li>
+      </ul>
+
+      <p>
+        <a href="https://github.com/mblode/marx"
+          >For more info, check out Marx on GitHub.</a
+        >
+      </p>
+
+      <hr />
+
+      <!-- HTML5 Test Page Demo -->
+      <header>
+        <h2>HTML5 Test Page</h2>
+        <p>
+          This is a test page filled with common HTML elements to be used to
+          provide visual feedback whilst building CSS systems and frameworks.
+        </p>
+      </header>
+      <nav>
+        <ul>
+          <li>
+            <a href="#text">Text</a>
+            <ul>
+              <li><a href="#text__headings">Headings</a></li>
+              <li><a href="#text__paragraphs">Paragraphs</a></li>
+              <li><a href="#text__blockquotes">Blockquotes</a></li>
+              <li><a href="#text__lists">Lists</a></li>
+              <li><a href="#text__hr">Horizontal rules</a></li>
+              <li><a href="#text__tables">Tabular data</a></li>
+              <li><a href="#text__code">Code</a></li>
+              <li><a href="#text__inline">Inline elements</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#embedded">Embedded content</a>
+            <ul>
+              <li><a href="#embedded__images">Images</a></li>
+              <li><a href="#embedded__audio">Audio</a></li>
+              <li><a href="#embedded__video">Video</a></li>
+              <li><a href="#embedded__canvas">Canvas</a></li>
+              <li><a href="#embedded__meter">Meter</a></li>
+              <li><a href="#embedded__progress">Progress</a></li>
+              <li><a href="#embedded__details">Details</a></li>
+              <li><a href="#embedded__dialog">Dialog</a></li>
+              <li><a href="#embedded__popover">Popover</a></li>
+              <li><a href="#embedded__svg">Inline SVG</a></li>
+              <li><a href="#embedded__iframe">IFrames</a></li>
+            </ul>
+          </li>
+          <li>
+            <a href="#forms">Form elements</a>
+            <ul>
+              <li><a href="#forms__input">Input fields</a></li>
+              <li><a href="#forms__select">Select menus</a></li>
+              <li><a href="#forms__checkbox">Checkboxes</a></li>
+              <li><a href="#forms__tasklist">Task list</a></li>
+              <li><a href="#forms__radio">Radio buttons</a></li>
+              <li><a href="#forms__textareas">Textareas</a></li>
+              <li><a href="#forms__html5">HTML5 inputs</a></li>
+              <li><a href="#forms__action">Action buttons</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+
+      <section id="text">
+        <header>
+          <h2>Text</h2>
+        </header>
+        <article id="text__headings">
+          <header>
+            <h2>Headings</h2>
+          </header>
+          <p>
+            A document carries a single <code>&lt;h1&gt;</code>, so the Marx
+            heading at the top of this page is the level 1 sample.
+          </p>
+          <div>
+            <h2>Heading 2</h2>
+            <h3>Heading 3</h3>
+            <h4>Heading 4</h4>
+            <h5>Heading 5</h5>
+            <h6>Heading 6</h6>
+          </div>
+          <footer></footer>
+        </article>
+        <article id="text__paragraphs">
+          <header>
+            <h2>Paragraphs</h2>
+          </header>
+          <div>
+            <p>
+              A paragraph (from the Greek paragraphos, &ldquo;to write
+              beside&rdquo; or &ldquo;written beside&rdquo;) is a self-contained
+              unit of a discourse in writing dealing with a particular point or
+              idea. A paragraph consists of one or more sentences. Though not
+              required by the syntax of any language, paragraphs are usually an
+              expected part of formal writing, used to organize longer prose.
+            </p>
+          </div>
+          <footer></footer>
+        </article>
+        <article id="text__blockquotes">
+          <header>
+            <h2>Blockquotes</h2>
+          </header>
+          <div>
+            <blockquote>
+              <p>
+                A block quotation (also known as a long quotation or extract) is
+                a quotation in a written document, that is set off from the main
+                text as a paragraph, or block of text.
+              </p>
+              <p>
+                It is typically distinguished visually using indentation and a
+                different typeface or smaller size quotation. It may or may not
+                include a citation, usually placed at the bottom.
+              </p>
+              <cite><a href="#!">Said no one, ever.</a></cite>
+            </blockquote>
+          </div>
+          <footer></footer>
+        </article>
+        <article id="text__lists">
+          <header>
+            <h2>Lists</h2>
+          </header>
+          <div>
+            <h3>Definition list</h3>
+            <dl>
+              <dt>Definition List Title</dt>
+              <dd>This is a definition list division.</dd>
+            </dl>
+            <h3>Ordered List</h3>
+            <ol>
+              <li>List Item 1</li>
+              <li>List Item 2</li>
+              <li>List Item 3</li>
+            </ol>
+            <h3>Unordered List</h3>
+            <ul>
+              <li>List Item 1</li>
+              <li>List Item 2</li>
+              <li>List Item 3</li>
+            </ul>
+          </div>
+          <footer></footer>
+        </article>
+        <article id="text__hr">
+          <header>
+            <h2>Horizontal rules</h2>
+          </header>
+          <div>
+            <hr />
+          </div>
+          <footer></footer>
+        </article>
+        <article id="text__tables">
+          <header>
+            <h2>Tabular data</h2>
+          </header>
+          <table>
+            <caption>
+              Table Caption
+            </caption>
+            <thead>
+              <tr>
+                <th>Table Heading 1</th>
+                <th>Table Heading 2</th>
+                <th>Table Heading 3</th>
+                <th>Table Heading 4</th>
+                <th>Table Heading 5</th>
+              </tr>
+            </thead>
+            <tfoot>
+              <tr>
+                <th>Table Footer 1</th>
+                <th>Table Footer 2</th>
+                <th>Table Footer 3</th>
+                <th>Table Footer 4</th>
+                <th>Table Footer 5</th>
+              </tr>
+            </tfoot>
+            <tbody>
+              <tr>
+                <td>Table Cell 1</td>
+                <td>Table Cell 2</td>
+                <td>Table Cell 3</td>
+                <td>Table Cell 4</td>
+                <td>Table Cell 5</td>
+              </tr>
+              <tr>
+                <td>Table Cell 1</td>
+                <td>Table Cell 2</td>
+                <td>Table Cell 3</td>
+                <td>Table Cell 4</td>
+                <td>Table Cell 5</td>
+              </tr>
+              <tr>
+                <td>Table Cell 1</td>
+                <td>Table Cell 2</td>
+                <td>Table Cell 3</td>
+                <td>Table Cell 4</td>
+                <td>Table Cell 5</td>
+              </tr>
+              <tr>
+                <td>Table Cell 1</td>
+                <td>Table Cell 2</td>
+                <td>Table Cell 3</td>
+                <td>Table Cell 4</td>
+                <td>Table Cell 5</td>
+              </tr>
+            </tbody>
+          </table>
+          <footer></footer>
+        </article>
+        <article id="text__code">
+          <header>
+            <h2>Code</h2>
+          </header>
+          <div>
+            <p>
+              <strong>Keyboard input:</strong>
+              <kbd>Cmd</kbd>
+            </p>
+            <p>
+              <strong>Inline code:</strong>
+              <code>&lt;div&gt;code&lt;/div&gt;</code>
+            </p>
+            <p>
+              <strong>Sample output:</strong>
+              <samp>This is sample output from a computer program.</samp>
+            </p>
+            <h2>Pre-formatted text</h2>
+            <pre>
+P R E F O R M A T T E D T E X T
+! " # $ % &amp; ' ( ) * + , - . /
+0 1 2 3 4 5 6 7 8 9 : ; &lt; = &gt; ?
+@ A B C D E F G H I J K L M N O
+P Q R S T U V W X Y Z [ \ ] ^ _
+` a b c d e f g h i j k l m n o
+p q r s t u v w x y z { | } ~ </pre>
+          </div>
+          <footer></footer>
+        </article>
+        <article id="text__inline">
+          <header>
+            <h2>Inline elements</h2>
+          </header>
+          <div>
+            <p><a href="#!">This is a text link</a>.</p>
+            <p>
+              <strong>Strong is used to indicate strong importance.</strong>
+            </p>
+            <p><em>This text has added emphasis.</em></p>
+            <p>
+              The <b>b element</b> is stylistically different text from normal
+              text, without any special importance.
+            </p>
+            <p>
+              The <i>i element</i> is text that is offset from the normal text.
+            </p>
+            <p>
+              The <u>u element</u> is text with an unarticulated, though
+              explicitly rendered, non-textual annotation.
+            </p>
+            <p>
+              <del>This text is deleted</del> and
+              <ins>This text is inserted</ins>.
+            </p>
+            <p><s>This text has a strikethrough</s>.</p>
+            <p>Superscript<sup>&reg;</sup>.</p>
+            <p>Subscript for things like H<sub>2</sub>O.</p>
+            <p>
+              <small>This small text is small for for fine print, etc.</small>
+            </p>
+            <p>
+              Abbreviation:
+              <abbr title="HyperText Markup Language">HTML</abbr>
+            </p>
+            <p>
+              <q cite="https://developer.mozilla.org/en-US/docs/HTML/Element/q">
+                This text is a short inline quotation.
+              </q>
+            </p>
+            <p>
+              <cite>This is a citation.</cite>
+            </p>
+            <p>The <dfn>dfn element</dfn> indicates a definition.</p>
+            <p>The <mark>mark element</mark> indicates a highlight.</p>
+            <p>
+              The <var>variable element</var>, such as <var>x</var> =
+              <var>y</var>.
+            </p>
+            <p>
+              The time element:
+              <time datetime="2013-04-06T12:32+00:00">2 weeks ago</time>
+            </p>
+          </div>
+          <footer></footer>
+        </article>
+      </section>
+
+      <section id="embedded">
+        <header>
+          <h2>Embedded content</h2>
+        </header>
+        <article id="embedded__images">
+          <header>
+            <h2>Images</h2>
+          </header>
+          <div>
+            <h3>No <code>&lt;figure&gt;</code> element</h3>
+            <p>
+              <img src="https://picsum.photos/480/480" alt="Image alt text" />
+            </p>
+            <h3>
+              Wrapped in a <code>&lt;figure&gt;</code> element, no
+              <code>&lt;figcaption&gt;</code>
+            </h3>
+            <figure>
+              <img src="https://picsum.photos/420/420" alt="Image alt text" />
+            </figure>
+            <h3>
+              Wrapped in a <code>&lt;figure&gt;</code> element, with a
+              <code>&lt;figcaption&gt;</code>
+            </h3>
+            <figure>
+              <img src="https://picsum.photos/420/420" alt="Image alt text" />
+              <figcaption>Here is a caption for this image.</figcaption>
+            </figure>
+          </div>
+          <footer></footer>
+        </article>
+        <article id="embedded__audio">
+          <header>
+            <h2>Audio</h2>
+          </header>
+          <div>
+            <audio controls="">audio</audio>
+          </div>
+          <footer></footer>
+        </article>
+        <article id="embedded__video">
+          <header>
+            <h2>Video</h2>
+          </header>
+          <div>
+            <video controls="">video</video>
+          </div>
+          <footer></footer>
+        </article>
+        <article id="embedded__canvas">
+          <header>
+            <h2>Canvas</h2>
+          </header>
+          <div>
+            <canvas>canvas</canvas>
+          </div>
+          <footer></footer>
+        </article>
+        <article id="embedded__meter">
+          <header>
+            <h2>Meter</h2>
+          </header>
+          <div>
+            <meter value="2" min="0" max="10">2 out of 10</meter>
+          </div>
+          <footer></footer>
+        </article>
+        <article id="embedded__progress">
+          <header>
+            <h2>Progress</h2>
+          </header>
+          <div>
+            <progress max="100" value="75">75%</progress>
+          </div>
+          <footer></footer>
+        </article>
+        <article id="embedded__details">
+          <header>
+            <h2>Details</h2>
+          </header>
+          <div>
+            <details>
+              <summary>Summary — click to expand</summary>
+              <p>
+                The <code>&lt;details&gt;</code> element is a native disclosure
+                widget: no JavaScript required.
+              </p>
+            </details>
+            <details open>
+              <summary>Open by default</summary>
+              <p>This one uses the <code>open</code> attribute.</p>
+            </details>
+          </div>
+          <footer></footer>
+        </article>
+        <article id="embedded__dialog">
+          <header>
+            <h2>Dialog</h2>
+          </header>
+          <div>
+            <dialog open>
+              <p>
+                A <code>&lt;dialog open&gt;</code> renders inline so its styling
+                is visible without JavaScript.
+              </p>
+            </dialog>
+          </div>
+          <footer></footer>
+        </article>
+        <article id="embedded__popover">
+          <header>
+            <h2>Popover</h2>
+          </header>
+          <div>
+            <button type="button" popovertarget="popover-demo">
+              Toggle popover
+            </button>
+            <div id="popover-demo" popover>
+              <p>
+                This box uses the native <code>popover</code> attribute, toggled
+                by the button above — still no JavaScript.
+              </p>
+            </div>
+          </div>
+          <footer></footer>
+        </article>
+        <article id="embedded__svg">
+          <header>
+            <h2>Inline SVG</h2>
+          </header>
+          <div>
+            <svg width="100px" height="100px">
+              <circle cx="100" cy="100" r="100" fill="#1fa3ec"></circle>
+            </svg>
+          </div>
+          <footer></footer>
+        </article>
+        <article id="embedded__iframe">
+          <header>
+            <h2>IFrame</h2>
+          </header>
+          <div>
+            <!--
+              srcdoc, not src="index.html": under <base href="/marx/"> that
+              resolved to this very page, so every visit loaded the whole
+              document a second time inside itself and fired a duplicate
+              PostHog pageview. A srcdoc document inherits this page's base
+              URL, so the relative stylesheet path still resolves and the
+              frame still demonstrates Marx-styled content.
+            -->
+            <iframe
+              title="A separate document styled by Marx"
+              height="300"
+              srcdoc="<link rel='stylesheet' href='css/marx.min.css'><main><h1>Inside an iframe</h1><p>A separate document, wearing the same stylesheet as its parent.</p></main>"
+            ></iframe>
+          </div>
+          <footer></footer>
+        </article>
+      </section>
+
+      <section id="forms">
+        <header>
+          <h2>Form elements</h2>
+        </header>
+        <form>
+          <fieldset id="forms__input">
+            <legend>Input fields</legend>
+            <p>
+              <label for="input__text">Text Input</label>
+              <input id="input__text" type="text" placeholder="Text Input" />
+            </p>
+            <p>
+              <label for="input__password">Password</label>
+              <input
+                id="input__password"
+                type="password"
+                placeholder="Type your Password"
+              />
+            </p>
+            <p>
+              <label for="input__webaddress">Web Address</label>
+              <input
+                id="input__webaddress"
+                type="url"
+                placeholder="http://yoursite.com"
+              />
+            </p>
+            <p>
+              <label for="input__emailaddress">Email Address</label>
+              <input
+                id="input__emailaddress"
+                type="email"
+                placeholder="name@email.com"
+              />
+            </p>
+            <p>
+              <label for="input__phone">Phone Number</label>
+              <input
+                id="input__phone"
+                type="tel"
+                placeholder="(999) 999-9999"
+              />
+            </p>
+            <p>
+              <label for="input__search">Search</label>
+              <input
+                id="input__search"
+                type="search"
+                placeholder="Enter Search Term"
+              />
+            </p>
+            <p>
+              <label for="input__text2">Number Input</label>
+              <input
+                id="input__text2"
+                type="number"
+                placeholder="Enter a Number"
+              />
+            </p>
+            <p>
+              <label for="input__text3" class="error">Error</label>
+              <input
+                id="input__text3"
+                class="is-error"
+                type="text"
+                placeholder="Text Input"
+              />
+            </p>
+            <p>
+              <label for="input__text4" class="valid">Valid</label>
+              <input
+                id="input__text4"
+                class="is-valid"
+                type="text"
+                placeholder="Text Input"
+              />
+            </p>
+          </fieldset>
+          <footer></footer>
+          <fieldset id="forms__select">
+            <legend>Select menus</legend>
+            <p>
+              <label for="select">Select</label>
+              <select id="select">
+                <optgroup label="Option Group">
+                  <option>Option One</option>
+                  <option>Option Two</option>
+                  <option>Option Three</option>
+                </optgroup>
+              </select>
+            </p>
+          </fieldset>
+          <footer></footer>
+          <fieldset id="forms__checkbox">
+            <legend>Checkboxes</legend>
+            <ul>
+              <li>
+                <label for="checkbox1">
+                  <input
+                    id="checkbox1"
+                    name="checkbox"
+                    type="checkbox"
+                    checked="checked"
+                  />
+                  Choice A
+                </label>
+              </li>
+              <li>
+                <label for="checkbox2">
+                  <input id="checkbox2" name="checkbox" type="checkbox" />
+                  Choice B
+                </label>
+              </li>
+              <li>
+                <label for="checkbox3">
+                  <input id="checkbox3" name="checkbox" type="checkbox" />
+                  Choice C
+                </label>
+              </li>
+            </ul>
+          </fieldset>
+          <footer></footer>
+          <fieldset id="forms__tasklist">
+            <legend>Task list</legend>
+            <ul>
+              <li>
+                <label for="task1">
+                  <input id="task1" name="task" type="checkbox" checked />
+                  Write the docs
+                </label>
+              </li>
+              <li>
+                <label for="task2">
+                  <input id="task2" name="task" type="checkbox" checked />
+                  Ship the demo
+                </label>
+              </li>
+              <li>
+                <label for="task3">
+                  <input id="task3" name="task" type="checkbox" />
+                  Take a break
+                </label>
+              </li>
+            </ul>
+          </fieldset>
+          <footer></footer>
+          <fieldset id="forms__radio">
+            <legend>Radio buttons</legend>
+            <ul>
+              <li>
+                <label for="radio1">
+                  <input
+                    id="radio1"
+                    name="radio"
+                    type="radio"
+                    checked="checked"
+                  />
+                  Option 1
+                </label>
+              </li>
+              <li>
+                <label for="radio2">
+                  <input id="radio2" name="radio" type="radio" />
+                  Option 2
+                </label>
+              </li>
+              <li>
+                <label for="radio3">
+                  <input id="radio3" name="radio" type="radio" />
+                  Option 3
+                </label>
+              </li>
+            </ul>
+          </fieldset>
+          <footer></footer>
+          <fieldset id="forms__textareas">
+            <legend>Textareas</legend>
+            <p>
+              <label for="textarea">Textarea</label>
+              <textarea
+                id="textarea"
+                rows="8"
+                cols="48"
+                placeholder="Enter your message here"
+              ></textarea>
+            </p>
+          </fieldset>
+          <footer></footer>
+          <fieldset id="forms__html5">
+            <legend>HTML5 inputs</legend>
+            <p>
+              <label for="ic">Color input</label>
+              <input type="color" id="ic" value="#000000" />
+            </p>
+            <p>
+              <label for="if">File input</label>
+              <input type="file" id="if" />
+            </p>
+            <p>
+              <label for="in">Number input</label>
+              <input type="number" id="in" min="0" max="10" value="5" />
+            </p>
+            <p>
+              <label for="ir">Range input</label>
+              <input type="range" id="ir" value="10" />
+            </p>
+            <p>
+              <label for="idd">Date input</label>
+              <input type="date" id="idd" value="1970-01-01" />
+            </p>
+            <p>
+              <label for="idm">Month input</label>
+              <input type="month" id="idm" value="1970-01" />
+            </p>
+            <p>
+              <label for="idw">Week input</label>
+              <input type="week" id="idw" value="1970-W01" />
+            </p>
+            <p>
+              <label for="idt">Datetime input</label>
+              <input type="datetime" id="idt" value="1970-01-01T00:00:00Z" />
+            </p>
+            <p>
+              <label for="idtl">Datetime-local input</label>
+              <input type="datetime-local" id="idtl" value="1970-01-01T00:00" />
+            </p>
+          </fieldset>
+          <footer></footer>
+          <fieldset id="forms__action">
+            <legend>Action buttons</legend>
+            <p>
+              <input type="submit" value="<input type=submit>" />
+              <input type="button" value="<input type=button>" />
+              <input type="reset" value="<input type=reset>" />
+              <input type="submit" value="<input disabled>" disabled />
+            </p>
+            <p>
+              <button type="submit">&lt;button type=submit&gt;</button>
+              <button type="button">&lt;button type=button&gt;</button>
+              <button type="reset">&lt;button type=reset&gt;</button>
+              <button type="button" disabled>&lt;button disabled&gt;</button>
+            </p>
+          </fieldset>
+          <footer></footer>
+        </form>
+      </section>
+
+      <!--
+        blode.co is this same origin behind a rewrite, so the author link is
+        internal: same tab, and no rel="noopener noreferrer", which only means
+        something cross-origin. The hub edge this zone needs lives in the
+        breadcrumb at the top (blode.co/projects), so the footer carries only
+        the project's own links. See
+        blode-co/apps/web/.claude/knowledge/zone-conventions.md.
+      -->
+      <footer class="site-footer">
+        <div class="author">
+          Crafted by
+          <a href="https://blode.co" rel="author">
+            <img
+              alt="Avatar of Matthew Blode"
+              height="20"
+              src="img/avatar-sm.png"
+              width="20"
+            />
+            Matthew Blode
+          </a>
+        </div>
+        <div class="links">
+          <a
+            href="https://github.com/mblode/marx"
+            rel="noopener noreferrer"
+            target="_blank"
+            >GitHub</a
+          >
+          <span aria-hidden="true">&middot;</span>
+          <a
+            href="https://www.npmjs.com/package/marx-css"
+            rel="noopener noreferrer"
+            target="_blank"
+            >npm</a
+          >
+        </div>
+      </footer>
+    </main>
+  </body>
+</html>
